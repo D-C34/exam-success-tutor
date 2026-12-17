@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All saved study data (lessons, ticks, marks, weak spots) is read and written only through `src/lib/store.ts`. Why: it lives in the browser for now and must be movable to Lovable Cloud by changing one module.
+- AI calls go through the server route `src/routes/api/tutor.ts`, which loads `src/lib/tutor.server.ts` inside the handler and builds the prompt on the server from `src/data/spec.ts`. Why: the client must never supply prompt text or reach the gateway SDK.
+- The tutor reports marks as a hidden `[[MARK {...}]]` trailer parsed by `src/lib/marking.ts`. Why: one place decides what counts as a weak spot.
