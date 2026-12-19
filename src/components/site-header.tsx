@@ -2,9 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { useStudy } from "@/lib/store";
 import { FormulaSheet } from "./formula-sheet";
 import { LambdaMark } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 
 const navLink =
-  "rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground";
+  "shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-accent-foreground";
 
 export function SiteHeader() {
   const { errors } = useStudy();
@@ -15,7 +16,7 @@ export function SiteHeader() {
           <LambdaMark />
           <span className="hidden font-display text-lg font-semibold sm:inline">Lambda</span>
         </Link>
-        <nav className="flex min-w-0 items-center gap-1">
+        <nav className="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap">
           <Link to="/" activeOptions={{ exact: true }} className={navLink}>
             Topics
           </Link>
@@ -27,9 +28,13 @@ export function SiteHeader() {
               </span>
             )}
           </Link>
+          <Link to="/stats" className={navLink}>
+            Statistics
+          </Link>
         </nav>
-        <div className="ml-auto shrink-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <FormulaSheet />
+          <ThemeToggle />
         </div>
       </div>
     </header>

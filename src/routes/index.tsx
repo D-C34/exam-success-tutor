@@ -52,7 +52,7 @@ function Index() {
           OCR Physics A · AS Level · H156
         </p>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">
-          From 50% in the mocks to <span className="marker-stroke px-1">the top grade</span>.
+          From 50% in the mocks to <span className="text-brand">the top grade</span>.
         </h1>
         <p className="mt-4 max-w-2xl text-muted-foreground">
           Every topic below comes straight from your specification. Open one and Lambda will teach
@@ -72,6 +72,13 @@ function Index() {
           />
           <Stat value={String(study.errors.length)} label="weak spots logged" />
         </div>
+
+        <Link
+          to="/stats"
+          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+        >
+          See your full statistics <ArrowRight className="size-4" />
+        </Link>
 
         <div className="mt-12 space-y-12">
           {MODULES.map((module) => (

@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import katexCss from "katex/dist/katex.min.css?url";
 import { SiteHeader } from "../components/site-header";
 import { Toaster } from "../components/ui/sonner";
+import { themeScript } from "../lib/theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -120,8 +121,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body>
