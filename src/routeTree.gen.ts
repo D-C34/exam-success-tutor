@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StatsRouteImport } from './routes/stats'
 import { Route as WeakSpotsRouteImport } from './routes/weak-spots'
 import { Route as ApiTutorRouteImport } from './routes/api/tutor'
 import { Route as LearnTopicIdRouteImport } from './routes/learn.$topicId'
@@ -17,6 +18,11 @@ import { Route as LearnTopicIdRouteImport } from './routes/learn.$topicId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsRoute = StatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WeakSpotsRoute = WeakSpotsRouteImport.update({
@@ -37,12 +43,14 @@ const LearnTopicIdRoute = LearnTopicIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/stats': typeof StatsRoute
   '/weak-spots': typeof WeakSpotsRoute
   '/api/tutor': typeof ApiTutorRoute
   '/learn/$topicId': typeof LearnTopicIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/stats': typeof StatsRoute
   '/weak-spots': typeof WeakSpotsRoute
   '/api/tutor': typeof ApiTutorRoute
   '/learn/$topicId': typeof LearnTopicIdRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/stats': typeof StatsRoute
   '/weak-spots': typeof WeakSpotsRoute
   '/api/tutor': typeof ApiTutorRoute
   '/learn/$topicId': typeof LearnTopicIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/weak-spots' | '/api/tutor' | '/learn/$topicId'
+  fullPaths: '/' | '/stats' | '/weak-spots' | '/api/tutor' | '/learn/$topicId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/weak-spots' | '/api/tutor' | '/learn/$topicId'
-  id: '__root__' | '/' | '/weak-spots' | '/api/tutor' | '/learn/$topicId'
+  to: '/' | '/stats' | '/weak-spots' | '/api/tutor' | '/learn/$topicId'
+  id:
+    | '__root__'
+    | '/'
+    | '/stats'
+    | '/weak-spots'
+    | '/api/tutor'
+    | '/learn/$topicId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StatsRoute: typeof StatsRoute
   WeakSpotsRoute: typeof WeakSpotsRoute
   ApiTutorRoute: typeof ApiTutorRoute
   LearnTopicIdRoute: typeof LearnTopicIdRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats': {
+      id: '/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof StatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/weak-spots': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StatsRoute: StatsRoute,
   WeakSpotsRoute: WeakSpotsRoute,
   ApiTutorRoute: ApiTutorRoute,
   LearnTopicIdRoute: LearnTopicIdRoute,
